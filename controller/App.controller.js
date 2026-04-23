@@ -38,7 +38,7 @@ sap.ui.define([
         },
 
         onEmailPress: function () {
-            sap.m.URLHelper.triggerEmail("ayishaiffahkavungal@gmail.com", "Hello Ayisha!");
+            sap.m.URLHelper.triggerEmail("ayishaiffahkavungal@gmail.com");
         },
 
         onLinkedInPress: function () {
@@ -56,20 +56,32 @@ sap.ui.define([
             var oWrap = new HBox({ wrap: "Wrap", justifyContent: "Center" });
 
             aEdu.forEach(function (e, i) {
-                var c = new VBox({ width: "340px" }).addStyleClass("customCard eduCardBg sapUiSmallMarginEnd sapUiSmallMarginBottom");
-                var h = new HBox({ alignItems: "Center" }).addStyleClass("sapUiSmallMarginBottom");
-                h.addItem(new Avatar({ icon: "sap-icon://education", displaySize: "S", backgroundColor: oBg[i] }));
-                var t = new VBox().addStyleClass("sapUiTinyMarginBegin");
-                t.addItem(new Title({ text: e.institution, level: "H5" }));
-                t.addItem(new Label({ text: e.period }).addStyleClass("cardSubtitle"));
+                var c = new VBox({ width: "340px" });
+                c.addStyleClass("customCard eduCardBg sapUiSmallMarginEnd sapUiSmallMarginBottom");
+
+                var h = new HBox({ alignItems: "Center" });
+                h.addStyleClass("sapUiSmallMarginBottom");
+                var av = new Avatar({ icon: "sap-icon://education", displaySize: "S", backgroundColor: oBg[i] });
+                h.addItem(av);
+
+                var t = new VBox();
+                t.addStyleClass("cardHeaderText sapUiTinyMarginBegin");
+                t.addItem(new Title({ text: e.institution, level: "H6", wrapping: true }));
+                t.addItem(new Label({ text: e.period, wrapping: true }).addStyleClass("cardSubtitle"));
                 h.addItem(t);
                 c.addItem(h);
-                c.addItem(new Text({ text: e.degree }).addStyleClass("sapUiTinyMarginBottom"));
+
+                c.addItem(new Text({ text: e.degree, wrapping: true }).addStyleClass("sapUiTinyMarginBottom"));
+
                 var s = new HBox({ alignItems: "Center" });
                 s.addItem(new Icon({ src: "sap-icon://performance" }).addStyleClass("scoreIcon"));
                 s.addItem(new Label({ text: e.score, design: "Bold" }).addStyleClass("scoreLabel"));
                 c.addItem(s);
-                c.addItem(new ProgressIndicator({ percentValue: e.scorePercent, displayValue: e.scorePercent + "%", state: "Success" }).addStyleClass("sapUiTinyMarginTop"));
+
+                var pi = new ProgressIndicator({ percentValue: e.scorePercent, displayValue: e.scorePercent + "%", state: "Success" });
+                pi.addStyleClass("sapUiTinyMarginTop");
+                c.addItem(pi);
+
                 oWrap.addItem(c);
             });
             oBox.addContent(oWrap);
@@ -82,20 +94,30 @@ sap.ui.define([
             var aSt = ["Success", "Warning", "Information"];
 
             aExp.forEach(function (exp, i) {
-                var row = new HBox().addStyleClass("timelineItem sapUiSmallMarginBottom");
-                var dot = new VBox({ alignItems: "Center" }).addStyleClass("timelineLine");
-                dot.addItem(new Avatar({ initials: exp.company.substring(0, 3), displaySize: "S", backgroundColor: aBg[i] }));
+                var row = new HBox();
+                row.addStyleClass("timelineItem sapUiSmallMarginBottom");
+
+                var dot = new VBox({ alignItems: "Center" });
+                dot.addStyleClass("timelineLine");
+                var ini = exp.company.substring(0, 3);
+                dot.addItem(new Avatar({ initials: ini, displaySize: "S", backgroundColor: aBg[i] }));
                 row.addItem(dot);
 
-                var card = new VBox({ width: "100%" }).addStyleClass("customCard timelineCard sapUiTinyMarginBegin");
-                var tr = new HBox({ justifyContent: "SpaceBetween", alignItems: "Center", wrap: "Wrap" });
-                tr.addItem(new Title({ text: exp.company + " - " + exp.role, level: "H5" }));
-                tr.addItem(new ObjectStatus({ text: exp.period, state: aSt[i], icon: "sap-icon://calendar" }));
-                card.addItem(tr);
-                card.addItem(new Label({ text: exp.type === "work" ? "Full-time" : "Internship" }).addStyleClass("expType sapUiTinyMarginBottom"));
-                card.addItem(new Text({ text: exp.description }));
+                var card = new VBox({ width: "100%" });
+                card.addStyleClass("customCard timelineCard sapUiTinyMarginBegin");
 
-                var tags = new HBox({ wrap: "Wrap" }).addStyleClass("sapUiSmallMarginTop tagContainer");
+                var titleBox = new VBox();
+                titleBox.addItem(new Title({ text: exp.company + " - " + exp.role, level: "H5", wrapping: true }));
+                var statusBox = new HBox({ justifyContent: "SpaceBetween", alignItems: "Center", wrap: "Wrap" });
+                statusBox.addItem(new Label({ text: exp.type === "work" ? "Full-time" : "Internship" }).addStyleClass("expType"));
+                statusBox.addItem(new ObjectStatus({ text: exp.period, state: aSt[i], icon: "sap-icon://calendar" }));
+                titleBox.addItem(statusBox);
+                card.addItem(titleBox);
+
+                card.addItem(new Text({ text: exp.description, wrapping: true }).addStyleClass("sapUiTinyMarginTop"));
+
+                var tags = new HBox({ wrap: "Wrap" });
+                tags.addStyleClass("sapUiSmallMarginTop tagContainer");
                 exp.tags.forEach(function (tag) {
                     tags.addItem(new ObjectStatus({ text: tag, inverted: true, state: aSt[i] }).addStyleClass("skillTag"));
                 });
@@ -112,16 +134,23 @@ sap.ui.define([
             var oWrap = new HBox({ wrap: "Wrap", justifyContent: "Center" });
 
             aProj.forEach(function (p, i) {
-                var c = new VBox({ width: "340px" }).addStyleClass("customCard projectCard sapUiSmallMarginEnd sapUiSmallMarginBottom");
-                var h = new HBox({ alignItems: "Center" }).addStyleClass("sapUiSmallMarginBottom");
+                var c = new VBox({ width: "340px" });
+                c.addStyleClass("customCard projectCard sapUiSmallMarginEnd sapUiSmallMarginBottom");
+
+                var h = new HBox({ alignItems: "Center" });
+                h.addStyleClass("sapUiSmallMarginBottom");
                 h.addItem(new Avatar({ icon: p.icon, displaySize: "S", backgroundColor: aBg[i] }));
-                var ht = new VBox().addStyleClass("sapUiTinyMarginBegin");
-                ht.addItem(new Title({ text: p.name, level: "H4" }));
-                ht.addItem(new Label({ text: p.subtitle }).addStyleClass("cardSubtitle"));
+                var ht = new VBox();
+                ht.addStyleClass("cardHeaderText sapUiTinyMarginBegin");
+                ht.addItem(new Title({ text: p.name, level: "H4", wrapping: true }));
+                ht.addItem(new Label({ text: p.subtitle, wrapping: true }).addStyleClass("cardSubtitle"));
                 h.addItem(ht);
                 c.addItem(h);
-                c.addItem(new Text({ text: p.description }).addStyleClass("sapUiTinyMarginBottom"));
-                var tags = new HBox({ wrap: "Wrap" }).addStyleClass("tagContainer");
+
+                c.addItem(new Text({ text: p.description, wrapping: true }).addStyleClass("sapUiTinyMarginBottom"));
+
+                var tags = new HBox({ wrap: "Wrap" });
+                tags.addStyleClass("tagContainer");
                 p.tags.forEach(function (tag) {
                     tags.addItem(new ObjectStatus({ text: tag, inverted: true, state: "Information" }).addStyleClass("skillTag"));
                 });
@@ -143,24 +172,29 @@ sap.ui.define([
             ];
 
             sections.forEach(function (sec) {
-                var c = new VBox({ width: "340px" }).addStyleClass("customCard sapUiSmallMarginEnd sapUiSmallMarginBottom");
-                var h = new HBox({ alignItems: "Center" }).addStyleClass("sapUiSmallMarginBottom");
+                var c = new VBox({ width: "340px" });
+                c.addStyleClass("customCard sapUiSmallMarginEnd sapUiSmallMarginBottom");
+                var h = new HBox({ alignItems: "Center" });
+                h.addStyleClass("sapUiSmallMarginBottom");
                 h.addItem(new Avatar({ icon: sec.icon, displaySize: "S", backgroundColor: sec.bg }));
-                h.addItem(new Title({ text: sec.title, level: "H5" }).addStyleClass("sapUiTinyMarginBegin"));
+                h.addItem(new Title({ text: sec.title, level: "H5", wrapping: true }).addStyleClass("sapUiTinyMarginBegin"));
                 c.addItem(h);
+
                 sec.data.forEach(function (skill) {
                     c.addItem(new Label({ text: skill.name }).addStyleClass("sapUiTinyMarginTop"));
-                    c.addItem(new ProgressIndicator({ percentValue: skill.level, displayValue: skill.level + "%", state: skill.level >= 80 ? "Success" : skill.level >= 70 ? "Warning" : "None" }));
+                    var st = skill.level >= 80 ? "Success" : skill.level >= 70 ? "Warning" : "None";
+                    c.addItem(new ProgressIndicator({ percentValue: skill.level, displayValue: skill.level + "%", state: st }));
                 });
                 oWrap.addItem(c);
             });
             oBox.addContent(oWrap);
 
-            // Interests
             var aInt = this.getView().getModel().getProperty("/interests");
-            var intBox = new HBox({ wrap: "Wrap", justifyContent: "Center" }).addStyleClass("sapUiMediumMarginTop");
+            var intBox = new HBox({ wrap: "Wrap", justifyContent: "Center" });
+            intBox.addStyleClass("sapUiMediumMarginTop");
             aInt.forEach(function (item) {
-                var chip = new HBox({ alignItems: "Center" }).addStyleClass("interestChip sapUiTinyMarginEnd sapUiTinyMarginBottom");
+                var chip = new HBox({ alignItems: "Center" });
+                chip.addStyleClass("interestChip sapUiTinyMarginEnd sapUiTinyMarginBottom");
                 chip.addItem(new Icon({ src: item.icon }).addStyleClass("chipIcon"));
                 chip.addItem(new Label({ text: item.name }).addStyleClass("sapUiTinyMarginBegin"));
                 intBox.addItem(chip);
@@ -172,34 +206,36 @@ sap.ui.define([
             var oBox = this.byId("achievementsContent");
             var oWrap = new HBox({ wrap: "Wrap", justifyContent: "Center" });
 
-            // Achievements
             var aAch = this.getView().getModel().getProperty("/achievements");
-            var achCard = new VBox({ width: "500px" }).addStyleClass("customCard sapUiSmallMarginEnd sapUiSmallMarginBottom");
-            achCard.addItem(new HBox({ alignItems: "Center" }).addStyleClass("sapUiSmallMarginBottom"));
-            var achH = new HBox({ alignItems: "Center" }).addStyleClass("sapUiSmallMarginBottom");
+            var achCard = new VBox({ width: "500px" });
+            achCard.addStyleClass("customCard sapUiSmallMarginEnd sapUiSmallMarginBottom");
+            var achH = new HBox({ alignItems: "Center" });
+            achH.addStyleClass("sapUiSmallMarginBottom");
             achH.addItem(new Avatar({ icon: "sap-icon://trophy", displaySize: "S", backgroundColor: "Accent3" }));
             achH.addItem(new Title({ text: "Achievements", level: "H5" }).addStyleClass("sapUiTinyMarginBegin"));
-            achCard.removeAllItems();
             achCard.addItem(achH);
             aAch.forEach(function (a) {
-                var r = new HBox({ alignItems: "Center" }).addStyleClass("sapUiTinyMarginBottom");
+                var r = new HBox({ alignItems: "Center" });
+                r.addStyleClass("sapUiTinyMarginBottom");
                 r.addItem(new Icon({ src: a.icon }).addStyleClass("achIcon"));
-                r.addItem(new Text({ text: a.text }).addStyleClass("sapUiTinyMarginBegin"));
+                r.addItem(new Text({ text: a.text, wrapping: true }).addStyleClass("sapUiTinyMarginBegin"));
                 achCard.addItem(r);
             });
             oWrap.addItem(achCard);
 
-            // Certifications
             var aCert = this.getView().getModel().getProperty("/certifications");
-            var certCard = new VBox({ width: "500px" }).addStyleClass("customCard sapUiSmallMarginEnd sapUiSmallMarginBottom");
-            var certH = new HBox({ alignItems: "Center" }).addStyleClass("sapUiSmallMarginBottom");
+            var certCard = new VBox({ width: "500px" });
+            certCard.addStyleClass("customCard sapUiSmallMarginEnd sapUiSmallMarginBottom");
+            var certH = new HBox({ alignItems: "Center" });
+            certH.addStyleClass("sapUiSmallMarginBottom");
             certH.addItem(new Avatar({ icon: "sap-icon://certificate", displaySize: "S", backgroundColor: "Accent1" }));
             certH.addItem(new Title({ text: "Certifications", level: "H5" }).addStyleClass("sapUiTinyMarginBegin"));
             certCard.addItem(certH);
-            aCert.forEach(function (c) {
-                var r = new HBox({ alignItems: "Center" }).addStyleClass("sapUiTinyMarginBottom");
-                r.addItem(new Icon({ src: c.icon }).addStyleClass("achIcon"));
-                r.addItem(new Text({ text: c.name }).addStyleClass("sapUiTinyMarginBegin"));
+            aCert.forEach(function (ct) {
+                var r = new HBox({ alignItems: "Center" });
+                r.addStyleClass("sapUiTinyMarginBottom");
+                r.addItem(new Icon({ src: ct.icon }).addStyleClass("achIcon"));
+                r.addItem(new Text({ text: ct.name, wrapping: true }).addStyleClass("sapUiTinyMarginBegin"));
                 certCard.addItem(r);
             });
             oWrap.addItem(certCard);
