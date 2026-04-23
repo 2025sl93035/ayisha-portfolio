@@ -83,7 +83,7 @@ sap.ui.define([
                         name: "APTUS",
                         subtitle: "AI Automation in Recruitment and Assessment",
                         description: "Designed an AI-driven platform using TensorFlow, MongoDB, React, Node.js, Express, enabling candidates to self-prepare for interviews and recruiters to conduct streamlined hiring assessments. It supports dynamic question curation, personalized feedback, and comprehensive analytics for informed decision-making.",
-                        icon: "sap-icon://clinical-tast-tracker",
+                        icon: "sap-icon://collaborate",
                         tags: ["TensorFlow", "MongoDB", "React", "Node.js", "Express"],
                         color: "#0070F2"
                     },
@@ -137,7 +137,7 @@ sap.ui.define([
                 achievements: [
                     {
                         text: "Top 10 teams in IBM Watsonx Challenge at International GenAI Concave 2024",
-                        icon: "sap-icon://competitor"
+                        icon: "sap-icon://lead"
                     },
                     {
                         text: "Won multiple college coding competitions",
@@ -145,14 +145,14 @@ sap.ui.define([
                     },
                     {
                         text: "Secured 2nd place in DEDSEC CTF (STACS Club NSSCE, Solasta Techfest)",
-                        icon: "sap-icon://badge"
+                        icon: "sap-icon://number-sign"
                     }
                 ],
                 interests: [
-                    { name: "Generative AI", icon: "sap-icon://machine" },
-                    { name: "Agentic AI", icon: "sap-icon://robot" },
+                    { name: "Generative AI", icon: "sap-icon://simulate" },
+                    { name: "Agentic AI", icon: "sap-icon://connected" },
                     { name: "Machine Learning", icon: "sap-icon://learning-assistant" },
-                    { name: "Problem Solving", icon: "sap-icon://puzzle" },
+                    { name: "Problem Solving", icon: "sap-icon://lightbulb" },
                     { name: "Content Writing", icon: "sap-icon://write-new-document" }
                 ]
             };
