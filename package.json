@@ -1,0 +1,12 @@
+{
+    "name": "ayisha-iffah-portfolio",
+    "version": "1.0.0",
+    "description": "Ayisha Iffah's Portfolio built with SAP UI5",
+    "scripts": {
+        "start": "npx http-server -p 8080 -o",
+        "dev": "npx http-server -p 8080 -o"
+    },
+    "keywords": ["portfolio", "ui5", "sap"],
+    "author": "Ayisha Iffah",
+    "license": "MIT"
+}

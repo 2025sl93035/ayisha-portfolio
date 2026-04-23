@@ -1,0 +1,224 @@
+/* GLOBAL */
+.portfolioPage {
+    background-color: #f5f6fa !important;
+}
+
+/* HERO */
+.heroSection {
+    background: linear-gradient(135deg, #0a1628 0%, #1a3a5c 40%, #0070f2 100%) !important;
+    padding: 3rem 2rem !important;
+    border: none !important;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.15) !important;
+}
+.heroSection .sapMPanelContent {
+    background: transparent !important;
+}
+.heroContent {
+    max-width: 800px;
+    margin: 0 auto;
+}
+.heroAvatar {
+    border: 4px solid rgba(255,255,255,0.3) !important;
+    box-shadow: 0 0 30px rgba(0,112,242,0.4);
+}
+.heroName {
+    color: #fff !important;
+    font-size: 2.5rem !important;
+    font-weight: 700 !important;
+}
+.heroTitle {
+    color: #8bb8e8 !important;
+    font-size: 1.2rem !important;
+}
+.heroObjective {
+    color: rgba(255,255,255,0.85) !important;
+    font-size: 0.95rem !important;
+    line-height: 1.6 !important;
+    max-width: 700px;
+}
+.heroLinks .sapMBtn {
+    border-radius: 24px !important;
+}
+
+/* NAV */
+.navStrip {
+    background: #fff !important;
+    border: none !important;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08) !important;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+.navStrip .sapMPanelContent {
+    padding: 0.5rem 1rem !important;
+}
+.navBtn {
+    margin: 0.25rem !important;
+    font-weight: 500 !important;
+}
+.navBtn:hover {
+    background: #e8f0fe !important;
+    border-radius: 8px;
+}
+
+/* SECTIONS */
+.sectionPanel {
+    border: none !important;
+    background: transparent !important;
+    max-width: 1200px;
+    margin: 0 auto !important;
+    padding: 1rem 2rem !important;
+}
+.sectionPanel .sapMPanelContent {
+    background: transparent !important;
+}
+.sectionAlt {
+    background: rgba(0,112,242,0.03) !important;
+}
+.sectionHeader {
+    background: transparent !important;
+    padding: 1rem 0 !important;
+}
+.sectionIcon {
+    font-size: 1.5rem !important;
+    color: #0070f2 !important;
+    margin-right: 0.75rem !important;
+}
+.sectionTitle {
+    color: #1a2b42 !important;
+    font-size: 1.6rem !important;
+    font-weight: 600 !important;
+}
+.sectionContent {
+    padding: 0.5rem 0 !important;
+}
+
+/* CARDS */
+.customCard {
+    background: #ffffff !important;
+    border-radius: 16px !important;
+    padding: 1.5rem !important;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06) !important;
+    border: 1px solid rgba(0,0,0,0.05) !important;
+    transition: all 0.3s ease !important;
+}
+.customCard:hover {
+    box-shadow: 0 8px 30px rgba(0,0,0,0.12) !important;
+    transform: translateY(-2px);
+}
+.eduCardBg {
+    border-top: 4px solid #0070f2 !important;
+}
+.cardSubtitle {
+    color: #6a7a8c !important;
+    font-size: 0.85rem !important;
+}
+
+/* SCORE */
+.scoreIcon {
+    color: #e8a400 !important;
+    font-size: 1.1rem !important;
+    margin-right: 0.5rem !important;
+}
+.scoreLabel {
+    color: #1a2b42 !important;
+}
+
+/* TIMELINE */
+.timelineItem {
+    width: 100% !important;
+}
+.timelineLine {
+    min-width: 48px !important;
+    padding-top: 1rem;
+}
+.timelineDot {
+    z-index: 2;
+}
+.timelineCard {
+    flex: 1 !important;
+    border-left: 3px solid #0070f2 !important;
+}
+
+/* TAGS */
+.tagContainer {
+    gap: 0.4rem;
+}
+.skillTag {
+    margin: 0.15rem !important;
+}
+
+/* TYPE LABEL */
+.expType {
+    color: #0070f2 !important;
+    font-weight: 600 !important;
+    font-size: 0.8rem !important;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* PROJECTS */
+.projectCard {
+    border-top: 4px solid #188918 !important;
+    min-height: 280px;
+}
+
+/* INTERESTS */
+.interestChip {
+    background: #e8f0fe !important;
+    border-radius: 24px !important;
+    padding: 0.5rem 1rem !important;
+    border: 1px solid #c2d9f2 !important;
+}
+.chipIcon {
+    color: #0070f2 !important;
+    font-size: 1rem !important;
+}
+
+/* ACHIEVEMENTS */
+.achIcon {
+    color: #e8a400 !important;
+    font-size: 1.2rem !important;
+    margin-right: 0.75rem !important;
+    min-width: 24px;
+}
+
+/* FOOTER */
+.footerSection {
+    background: #1a2b42 !important;
+    border: none !important;
+    margin-top: 2rem !important;
+}
+.footerSection .sapMPanelContent {
+    background: transparent !important;
+}
+.footerTitle {
+    color: #fff !important;
+}
+.footerSection .sapMLabel {
+    color: rgba(255,255,255,0.7) !important;
+}
+.footerSection .sapMBtn {
+    color: rgba(255,255,255,0.8) !important;
+}
+.footerCopy {
+    color: rgba(255,255,255,0.4) !important;
+    font-size: 0.8rem !important;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+    .heroName {
+        font-size: 1.8rem !important;
+    }
+    .heroTitle {
+        font-size: 1rem !important;
+    }
+    .sectionPanel {
+        padding: 1rem !important;
+    }
+    .customCard {
+        width: 100% !important;
+        margin-right: 0 !important;
+    }
+}
