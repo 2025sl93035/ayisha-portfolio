@@ -37,7 +37,7 @@
                                 <Button text="Skills" icon="sap-icon://technical-object" type="Transparent" press="onNavPress" class="navBtn">
                                     <customData><core:CustomData key="section" value="skillsSection"/></customData>
                                 </Button>
-                                <Button text="Achievements" icon="sap-icon://trophy" type="Transparent" press="onNavPress" class="navBtn">
+                                <Button text="Achievements" icon="sap-icon://sys-enter-2" type="Transparent" press="onNavPress" class="navBtn">
                                     <customData><core:CustomData key="section" value="achievementsSection"/></customData>
                                 </Button>
                             </HBox>
@@ -81,7 +81,7 @@
                         <core:HTML id="achievementsSection" content="&lt;div id='achievementsAnchor'&gt;&lt;/div&gt;"/>
                         <Panel id="achievementsPanel" class="sectionPanel">
                             <headerToolbar>
-                                <Toolbar class="sectionHeader"><core:Icon src="sap-icon://trophy" class="sectionIcon"/><Title text="Achievements &amp; Certifications" level="H2" class="sectionTitle"/></Toolbar>
+                                <Toolbar class="sectionHeader"><core:Icon src="sap-icon://sys-enter-2" class="sectionIcon"/><Title text="Achievements &amp; Certifications" level="H2" class="sectionTitle"/></Toolbar>
                             </headerToolbar>
                             <content>
                                 <l:VerticalLayout id="achievementsContent" class="sectionContent" width="100%"/>

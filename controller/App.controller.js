@@ -211,7 +211,7 @@ sap.ui.define([
             achCard.addStyleClass("customCard sapUiSmallMarginEnd sapUiSmallMarginBottom");
             var achH = new HBox({ alignItems: "Center" });
             achH.addStyleClass("sapUiSmallMarginBottom");
-            achH.addItem(new Avatar({ icon: "sap-icon://trophy", displaySize: "S", backgroundColor: "Accent3" }));
+            achH.addItem(new Avatar({ icon: "sap-icon://sys-enter-2", displaySize: "S", backgroundColor: "Accent3" }));
             achH.addItem(new Title({ text: "Achievements", level: "H5" }).addStyleClass("sapUiTinyMarginBegin"));
             achCard.addItem(achH);
             aAch.forEach(function (a) {
